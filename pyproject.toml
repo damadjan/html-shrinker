@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.24.2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "html-shrinker"
+version = "0.1.0"
+description = "Simple Python helper library that can significantly reduce LLM input tokens by removing unnecessary page code"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Todor Donev", email = "me@todordonev.com" }
+]
+keywords = [
+  "html",
+  "html-cleaning",
+  "html-preprocessing",
+  "llm",
+  "ai-scraping",
+  "data-extraction",
+  "token-reduction",
+  "token-optimization",
+]
+classifiers = [
+  "Topic :: Text Processing :: Markup :: HTML",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "lxml>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/damadjan/html-shrinker"
+Repository = "https://github.com/damadjan/html-shrinker"
+Issues = "https://github.com/damadjan/html-shrinker/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/html_shrinker"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+  "/tests",
+  "/tests/**",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+pythonpath = ["src"]

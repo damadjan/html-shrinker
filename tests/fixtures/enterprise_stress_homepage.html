@@ -1,0 +1,699 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acme Automation - Enterprise automation, AI operations, data pipelines, and web intelligence systems.">
+  <title>Acme Automation | Enterprise Automation and Web Intelligence</title>
+  <style>
+    :root {
+      --ink: #091326;
+      --ink-2: #10294d;
+      --paper: #f6f9ff;
+      --accent: #00c7a6;
+      --accent-2: #3dd6ff;
+      --danger: #ff4f73;
+      --warning: #ffb547;
+      --ok: #23d18b;
+      --card: #ffffff;
+      --line: #d6e2f5;
+      --muted: #5a6a85;
+      --shadow: 0 18px 40px rgba(3, 14, 35, 0.15);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.28s ease;
+      --header-h: 78px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      scroll-behavior: smooth;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at 15% 20%, #e6f1ff 0%, #f5f8ff 35%, #f9fbff 100%);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg, canvas { display: block; max-width: 100%; }
+    .noise-bg {
+      position: fixed; inset: 0; pointer-events: none; opacity: 0.18;
+      background-image: linear-gradient(90deg, rgba(7, 31, 77, 0.05) 1px, transparent 1px), linear-gradient(rgba(7, 31, 77, 0.05) 1px, transparent 1px);
+      background-size: 34px 34px; z-index: 0;
+    }
+    #particleCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55; }
+    .wrap { position: relative; z-index: 2; width: min(1220px, 94vw); margin: 0 auto; }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
+      display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.25);
+      background: rgba(5,24,56,0.85); backdrop-filter: blur(12px); color: #e8f0ff; z-index: 20; transition: var(--transition);
+    }
+    .topbar.scrolled { box-shadow: 0 10px 22px rgba(0,0,0,0.25); background: rgba(5,24,56,0.95); height: 68px; }
+    .nav-shell { display: flex; justify-content: space-between; align-items: center; width: min(1280px, 95vw); margin: 0 auto; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; white-space: nowrap; }
+    .logo-chip { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), #5de2ff); display: grid; place-items: center; color: #082046; font-size: 20px; font-weight: 900; }
+    .nav-links { list-style: none; display: flex; gap: 18px; font-size: 14px; }
+    .nav-links a { padding: 8px 11px; border-radius: 10px; transition: var(--transition); }
+    .nav-links a:hover { background: rgba(255,255,255,0.13); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn { border: 0; cursor: pointer; padding: 11px 16px; border-radius: 12px; font-weight: 600; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary { color: #062744; background: linear-gradient(130deg, var(--accent), #8ae9ff); box-shadow: 0 12px 24px rgba(0,199,166,0.24); }
+    .btn-secondary { color: #dfe9ff; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); }
+    .hero { padding-top: calc(var(--header-h) + 56px); padding-bottom: 80px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 26px; align-items: stretch; }
+    .hero-copy { background: linear-gradient(165deg, #052150 0%, #0f366a 75%); color: #eef5ff; border-radius: 24px; padding: 36px 32px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 6px 10px; border: 1px solid rgba(221,236,255,0.35); border-radius: 999px; margin-bottom: 18px; }
+    h1 { font-size: clamp(1.8rem, 3vw, 3rem); line-height: 1.15; margin-bottom: 12px; max-width: 16ch; }
+    .typed-target { color: var(--accent-2); border-right: 2px solid var(--accent-2); padding-right: 5px; }
+    .lead { color: #d3e5ff; margin-bottom: 20px; max-width: 62ch; }
+    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .stat { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 11px; text-align: center; }
+    .stat strong { font-size: 1.4rem; display: block; color: #ffffff; margin-bottom: 2px; }
+    .hero-panel { background: #ffffff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+    .panel-head { background: linear-gradient(135deg, #eaf2ff, #f7fbff); border-bottom: 1px solid var(--line); padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; }
+    .leds { display: flex; gap: 7px; }
+    .led { width: 10px; height: 10px; border-radius: 50%; }
+    .led.red { background: #ff6a7f; } .led.yellow { background: #ffc768; } .led.green { background: #58e7a5; }
+    .live-feed { max-height: 365px; overflow: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; background: #fbfdff; }
+    .log-item { padding: 9px 10px; border: 1px solid #e2ebf8; border-left-width: 4px; border-radius: 10px; font-family: Consolas, "Courier New", monospace; font-size: 12px; background: #fff; }
+    .log-item.ok { border-left-color: var(--ok); } .log-item.warn { border-left-color: var(--warning); } .log-item.err { border-left-color: var(--danger); }
+    section { margin-bottom: 34px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 26px rgba(6,26,61,0.08); padding: 24px; }
+    .section-title { font-size: clamp(1.25rem, 2vw, 2rem); margin-bottom: 8px; }
+    .section-subtitle { color: var(--muted); max-width: 72ch; margin-bottom: 20px; }
+    .logo-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .logo-cell { border: 1px solid var(--line); background: linear-gradient(140deg, #fff, #f3f8ff); border-radius: 12px; height: 72px; display: grid; place-items: center; color: #2c4365; font-weight: 700; font-size: 13px; }
+    .service-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .filter-btn { border: 1px solid var(--line); background: #fff; color: var(--ink-2); padding: 8px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; }
+    .filter-btn.active { background: #0f2d5c; color: #eff7ff; border-color: #0f2d5c; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .service-card { border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(155deg, #fff, #f3f8ff); padding: 14px; transition: var(--transition); min-height: 190px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; }
+    .service-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 11px; border-radius: 999px; border: 1px solid #cfe0fb; background: #f6f9ff; color: #335582; padding: 3px 8px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tab-btn { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 600; color: #24456f; }
+    .tab-btn.active { border-color: #0f2d5c; background: #0f2d5c; color: #ecf3ff; }
+    .tab-panel { display: none; } .tab-panel.active { display: block; animation: fadeUp 0.45s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px);} to {opacity:1; transform:translateY(0);} }
+    .case-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+    .case-box { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .metric { border: 1px solid #dbe7fb; border-radius: 12px; background: #f9fbff; padding: 10px; text-align: center; }
+    .metric .num { font-size: 1.35rem; font-weight: 800; color: #123a6d; }
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .step { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff; position: relative; overflow: hidden; }
+    .step::before { content: attr(data-step); position: absolute; top: -18px; right: -6px; font-size: 56px; font-weight: 900; color: rgba(18,58,109,0.08); }
+    .pricing-toggle { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .switch { width: 58px; height: 30px; border-radius: 999px; background: #d7e5f9; position: relative; cursor: pointer; border: 1px solid #c3d5f2; }
+    .switch::after { content:""; width:24px; height:24px; border-radius:50%; background:#fff; position:absolute; top:2px; left:3px; transition:var(--transition); }
+    .switch.yearly { background: #2e507f; } .switch.yearly::after { left: 30px; }
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .price-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fff; display: grid; gap: 8px; }
+    .price-card.featured { border: 2px solid #184a89; transform: scale(1.02); }
+    .price { font-size: 2rem; font-weight: 800; color: #153d71; }
+    .feature-list { list-style: none; display: grid; gap: 4px; font-size: 13px; color: #3e5678; }
+    .feature-list li::before { content: "?"; color: var(--ok); margin-right: 8px; font-weight: 800; }
+    .dashboard { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .chart-card { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 12px; display: grid; gap: 8px; }
+    .bar-grid { display: grid; gap: 8px; }
+    .bar-row { display: grid; grid-template-columns: 130px 1fr 60px; align-items: center; gap: 8px; font-size: 12px; }
+    .bar { background: #edf4ff; border-radius: 999px; height: 10px; overflow: hidden; }
+    .bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #00c7a6, #00a5da); width: 0; }
+    .data-table-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: auto; max-height: 370px; }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; background: #fff; }
+    thead th { position: sticky; top: 0; z-index: 2; background: #eff5ff; color: #193e6f; border-bottom: 1px solid #d2e3fb; padding: 10px; text-align: left; font-size: 12px; }
+    tbody td { border-bottom: 1px solid #eef3fb; padding: 9px 10px; font-size: 12px; color: #214365; white-space: nowrap; }
+    tbody tr:nth-child(2n) td { background: #fbfdff; }
+    .badge { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 11px; border: 1px solid transparent; }
+    .badge.ok { background: #ecfff6; color: #008a4f; border-color: #bfeeda; } .badge.warn { background: #fff7ea; color: #b06a00; border-color: #ffd8a0; } .badge.err { background: #fff1f5; color: #a60040; border-color: #ffc4d9; }
+    .accordion { display: grid; gap: 8px; }
+    .faq-item { border: 1px solid var(--line); background: #fff; border-radius: 12px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; padding: 12px 14px; border: 0; background: #f7fbff; font-size: 14px; color: #143a6a; cursor: pointer; font-weight: 700; }
+    .faq-a { display: none; padding: 12px 14px; color: #365578; font-size: 13px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 12px; color: #365578; font-weight: 600; }
+    .field input, .field select, .field textarea { border: 1px solid #cdddf4; border-radius: 10px; padding: 10px; font-size: 13px; width: 100%; background: #fff; }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .full { grid-column: 1 / -1; }
+    .kpi-ribbon { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .kpi { border: 1px solid #d6e4f9; border-radius: 12px; background: linear-gradient(150deg, #fff, #f4f9ff); padding: 10px; text-align: center; font-size: 12px; color: #3e5879; }
+    .kpi strong { display: block; font-size: 1.3rem; color: #113564; margin-bottom: 2px; }
+    .marquee { overflow: hidden; border: 1px solid #ceddf5; border-radius: 999px; background: #fff; margin-top: 14px; }
+    .marquee-track { display: flex; gap: 30px; padding: 9px 16px; white-space: nowrap; animation: slide 24s linear infinite; color: #30547f; font-size: 13px; }
+    @keyframes slide { from { transform: translateX(0);} to { transform: translateX(-50%);} }
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .footer { margin-top: 24px; background: #071e41; color: #d7e8ff; border-radius: 18px 18px 0 0; padding: 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 12px; }
+    .footer h4 { margin-bottom: 8px; color: #fff; }
+    .footer ul { list-style: none; display: grid; gap: 5px; font-size: 13px; color: #bbd1f1; }
+    .social-bar { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .social-link {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid #2a4f84;
+      color: #d7e8ff;
+      background: rgba(255,255,255,0.04);
+      transition: var(--transition);
+    }
+    .social-link:hover { background: rgba(61,214,255,0.16); border-color: #73caff; color: #ffffff; }
+    .social-link svg { width: 18px; height: 18px; fill: currentColor; }
+    .office-widget {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid #2a4f84;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+    }
+    .office-widget h4 { margin-bottom: 8px; }
+    .office-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12px;
+      color: #bbd1f1;
+    }
+    .office-grid li {
+      border: 1px solid #2a4f84;
+      border-radius: 10px;
+      padding: 8px;
+      background: rgba(255,255,255,0.02);
+    }
+    .office-grid strong { color: #ffffff; display: block; margin-bottom: 2px; }
+    .console { background: #061327; color: #b8d9ff; border-radius: 12px; padding: 10px; font-family: Consolas, "Courier New", monospace; font-size: 12px; height: 190px; overflow: auto; border: 1px solid #113468; }
+    .to-top { position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #0f2d5c; color: #fff; cursor: pointer; display: none; z-index: 50; }
+    @media (max-width: 1024px) {
+      .hero-grid, .case-grid, .dashboard, .contact-grid { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+      .price-grid { grid-template-columns: 1fr; }
+      .kpi-ribbon { grid-template-columns: repeat(3, 1fr); }
+      .logo-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .office-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .service-grid, .timeline, .footer-grid { grid-template-columns: 1fr; }
+      .kpi-ribbon { grid-template-columns: repeat(2, 1fr); }
+      .logo-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-copy { padding: 22px; }
+      .panel { padding: 16px; }
+      .hero { padding-bottom: 42px; }
+      .office-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative canvas and grid backdrop -->
+  <canvas id="particleCanvas"></canvas>
+  <div class="noise-bg"></div>
+  <!-- Top navigation -->
+  <header class="topbar" id="topbar">
+    <div class="nav-shell">
+      <div class="brand"><div class="logo-chip">A</div><span>Acme Automation</span></div>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#workflow">Workflow</a></li>
+        <li><a href="#pricing">Pricing</a></li><li><a href="#control-center">Control Center</a></li><li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="header-actions"><button class="btn btn-secondary" id="themeToggle">Swap Accent</button><button class="btn btn-primary">Book Strategy Call</button></div>
+    </div>
+  </header>
+
+  <main class="wrap hero">
+    <!-- Hero section: intro, counters, and live automation feed -->
+    <section class="hero-grid reveal">
+      <article class="hero-copy">
+        <div class="kicker">Enterprise Automation Suite</div>
+        <h1>Autonomous workflows for <span class="typed-target" id="typedTarget">global operations</span></h1>
+        <p class="lead">We build resilient automation engines and web intelligence pipelines for Fortune-level operations. From compliance extraction to lead discovery and market surveillance, our systems run at scale.</p>
+        <div class="hero-cta"><button class="btn btn-primary">Start Pilot Project</button><button class="btn btn-secondary" id="watchDemo">Watch 90s Demo</button></div>
+        <div class="stats-row">
+          <div class="stat"><strong class="counter" data-target="1200">0</strong><span>Bots in Production</span></div>
+          <div class="stat"><strong class="counter" data-target="98">0</strong><span>Avg Success Rate %</span></div>
+          <div class="stat"><strong class="counter" data-target="73">0</strong><span>Data Sources / Day</span></div>
+          <div class="stat"><strong class="counter" data-target="24">0</strong><span>Global Regions</span></div>
+        </div>
+      </article>
+      <aside class="hero-panel">
+        <div class="panel-head"><strong>Live Automation Feed</strong><div class="leds"><span class="led red"></span><span class="led yellow"></span><span class="led green"></span></div></div>
+        <div class="live-feed" id="liveFeed">
+          <div class="log-item ok">[08:11:05] Completed pipeline `supplier_sync` in 53.2s</div>
+          <div class="log-item ok">[08:11:06] API collector `trade_registry` fetched 12,442 rows</div>
+          <div class="log-item warn">[08:11:08] Region fallback enabled for `invoice_parser_eu`</div>
+          <div class="log-item ok">[08:11:11] Headless monitor verified 247 product pages</div>
+          <div class="log-item err">[08:11:14] Proxy pool alert: 3 nodes exceeded latency threshold</div>
+          <div class="log-item ok">[08:11:16] Compliance report exported to S3 bucket `acme-audit-prod`</div>
+          <div class="log-item ok">[08:11:18] CRM enrichment queued for 1,860 records</div>
+          <div class="log-item warn">[08:11:20] Vendor endpoint throttled, dynamic backoff applied</div>
+          <div class="log-item ok">[08:11:23] Document OCR quality score reached 0.97</div>
+        </div>
+      </aside>
+    </section>
+    <!-- Enterprise trust and client marquee -->
+    <section class="panel reveal">
+      <h2 class="section-title">Trusted By Enterprise Teams</h2>
+      <p class="section-subtitle">A sample-heavy layout for parser and compressor testing, including dense structures, attributes, classes, and metadata-like labels.</p>
+      <div class="logo-grid">
+        <div class="logo-cell">AEROLITH CAPITAL</div><div class="logo-cell">NORTHVALE SYSTEMS</div><div class="logo-cell">QUILLSPARK RETAIL</div><div class="logo-cell">HEXARISE LOGISTICS</div><div class="logo-cell">POLARIS FOUNDRY</div><div class="logo-cell">MONARCH QUANT LABS</div>
+        <div class="logo-cell">CLOUDMINT HOLDINGS</div><div class="logo-cell">IRONHAVEN TRADING</div><div class="logo-cell">TIDEFORGE PAYMENTS</div><div class="logo-cell">LUMENPATH NETWORKS</div><div class="logo-cell">RIVETLINE INDUSTRIES</div><div class="logo-cell">STELLARDOCK INSURE</div>
+      </div>
+      <div class="marquee"><div class="marquee-track"><span>ISO 27001-aligned deployment patterns</span><span>99.95% scheduler uptime</span><span>Fine-grained audit logs</span><span>Role-based operation controls</span><span>24/7 anomaly alerts</span><span>Headless browser orchestration</span><span>Resilient retry and queue policies</span><span>Stateless execution workers</span><span>Cross-region failover templates</span><span>ISO 27001-aligned deployment patterns</span><span>99.95% scheduler uptime</span><span>Fine-grained audit logs</span></div></div>
+    </section>
+
+    <!-- Services catalog with category filtering -->
+    <section class="panel reveal" id="services">
+      <h2 class="section-title">Service Matrix</h2>
+      <p class="section-subtitle">Filter and inspect densely packed cards designed to stress content extraction and minimization logic.</p>
+      <div class="service-toolbar">
+        <button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="automation">Automation</button><button class="filter-btn" data-filter="scraping">Web Scraping</button><button class="filter-btn" data-filter="analytics">Analytics</button><button class="filter-btn" data-filter="compliance">Compliance</button>
+      </div>
+      <div class="service-grid" id="serviceGrid">
+        <article class="service-card" data-category="automation analytics"><h3>Workflow Orchestration Hub</h3><div class="service-meta"><span>SLA: 99.9%</span><span>Tier: Enterprise</span></div><p>Centralized event-driven orchestration with dependency graphs, retries, and circuit breakers.</p><div class="tags"><span class="tag">Queueing</span><span class="tag">Retry Policy</span><span class="tag">Runbooks</span></div></article>
+        <article class="service-card" data-category="scraping compliance"><h3>Regulatory Monitor Bots</h3><div class="service-meta"><span>SLA: 99.7%</span><span>Tier: Enterprise</span></div><p>Continuously monitors government portals and policy websites, then notifies legal teams on changes.</p><div class="tags"><span class="tag">Gov Data</span><span class="tag">Policy Diff</span><span class="tag">Alerting</span></div></article>
+        <article class="service-card" data-category="automation"><h3>Invoice Automation Pipeline</h3><div class="service-meta"><span>SLA: 99.6%</span><span>Tier: Pro</span></div><p>OCR and NLP extraction from invoice streams with anomaly detection and ERP push integration.</p><div class="tags"><span class="tag">OCR</span><span class="tag">ERP</span><span class="tag">Validation</span></div></article>
+        <article class="service-card" data-category="scraping analytics"><h3>Market Intelligence Crawlers</h3><div class="service-meta"><span>SLA: 99.5%</span><span>Tier: Enterprise</span></div><p>Multi-site crawling with anti-blocking and normalization for product trends and demand forecasting.</p><div class="tags"><span class="tag">Headless</span><span class="tag">Proxy Mesh</span><span class="tag">Forecasting</span></div></article>
+        <article class="service-card" data-category="compliance analytics"><h3>KYC Entity Resolution</h3><div class="service-meta"><span>SLA: 99.2%</span><span>Tier: Enterprise</span></div><p>Entity matching across structured and unstructured datasets for enhanced due diligence workflows.</p><div class="tags"><span class="tag">Risk Scoring</span><span class="tag">AML</span><span class="tag">Entity Match</span></div></article>
+        <article class="service-card" data-category="automation scraping"><h3>Sales Intelligence Enrichment</h3><div class="service-meta"><span>SLA: 99.4%</span><span>Tier: Pro</span></div><p>Automated enrichment of CRM leads with company facts, hiring signals, and technology footprint.</p><div class="tags"><span class="tag">CRM</span><span class="tag">Firmographics</span><span class="tag">Signals</span></div></article>
+        <article class="service-card" data-category="analytics"><h3>Operations KPI Fabric</h3><div class="service-meta"><span>SLA: 99.9%</span><span>Tier: Enterprise</span></div><p>Real-time KPI dashboards with threshold-based routing and SLA conformance views per team.</p><div class="tags"><span class="tag">Dashboards</span><span class="tag">SLO</span><span class="tag">Streaming</span></div></article>
+        <article class="service-card" data-category="compliance"><h3>Audit Trail Preservation</h3><div class="service-meta"><span>SLA: 99.95%</span><span>Tier: Enterprise</span></div><p>Immutable event journaling with source references, timestamp signatures, and retention policies.</p><div class="tags"><span class="tag">WORM</span><span class="tag">Retention</span><span class="tag">Forensics</span></div></article>
+        <article class="service-card" data-category="scraping automation"><h3>Procurement Price Scanner</h3><div class="service-meta"><span>SLA: 99.3%</span><span>Tier: Pro</span></div><p>Automated price capture from vendor catalogs with normalized SKU matching and alert thresholds.</p><div class="tags"><span class="tag">ETL</span><span class="tag">SKU Match</span><span class="tag">Threshold Alerts</span></div></article>
+      </div>
+    </section>
+
+    <!-- Case studies with tabbed content -->
+    <section class="panel reveal" id="case-studies">
+      <h2 class="section-title">Case Studies</h2>
+      <p class="section-subtitle">Tab modules, card layouts, counters, and progress indicators for parser stress testing.</p>
+      <div class="tabs"><button class="tab-btn active" data-tab="tab-a">Retail Scale</button><button class="tab-btn" data-tab="tab-b">Financial Compliance</button><button class="tab-btn" data-tab="tab-c">Manufacturing Ops</button></div>
+      <div class="tab-panel active" id="tab-a"><div class="case-grid"><div class="case-box"><h3>Global Retailer: Competitive Price Intelligence</h3><p>Built a 47-domain collection mesh with adaptive crawlers and anti-rate-limit strategies. Unified feed powers pricing decisions every 30 minutes.</p><div class="metrics"><div class="metric"><div class="num counter" data-target="47">0</div><small>Domains</small></div><div class="metric"><div class="num counter" data-target="31">0</div><small>Countries</small></div><div class="metric"><div class="num counter" data-target="93">0</div><small>Alert Precision %</small></div></div></div><div class="case-box"><h4>Pipeline Health</h4><div class="bar-grid"><div class="bar-row"><span>Crawler Reliability</span><div class="bar"><span data-width="96%"></span></div><strong>96%</strong></div><div class="bar-row"><span>Data Freshness</span><div class="bar"><span data-width="91%"></span></div><strong>91%</strong></div><div class="bar-row"><span>Schema Validity</span><div class="bar"><span data-width="98%"></span></div><strong>98%</strong></div><div class="bar-row"><span>Cost Efficiency</span><div class="bar"><span data-width="86%"></span></div><strong>86%</strong></div></div></div></div></div>
+      <div class="tab-panel" id="tab-b"><div class="case-grid"><div class="case-box"><h3>Financial Group: Regulatory Delta Tracking</h3><p>Introduced structured policy diffing with legal taxonomy mapping and approvals workflow. Teams cut research time from days to minutes.</p><div class="metrics"><div class="metric"><div class="num counter" data-target="112">0</div><small>Jurisdictions</small></div><div class="metric"><div class="num counter" data-target="400">0</div><small>Daily Updates</small></div><div class="metric"><div class="num counter" data-target="79">0</div><small>Hours Saved / Week</small></div></div></div><div class="case-box"><h4>Pipeline Health</h4><div class="bar-grid"><div class="bar-row"><span>Source Coverage</span><div class="bar"><span data-width="94%"></span></div><strong>94%</strong></div><div class="bar-row"><span>Classifier Accuracy</span><div class="bar"><span data-width="89%"></span></div><strong>89%</strong></div><div class="bar-row"><span>Notification Latency</span><div class="bar"><span data-width="92%"></span></div><strong>92%</strong></div><div class="bar-row"><span>Review Throughput</span><div class="bar"><span data-width="84%"></span></div><strong>84%</strong></div></div></div></div></div>
+      <div class="tab-panel" id="tab-c"><div class="case-grid"><div class="case-box"><h3>Manufacturer: Supplier Risk Radar</h3><p>Web intelligence + document AI stack that monitors supplier exposure, shipment anomalies, and sanctions signals in near real time.</p><div class="metrics"><div class="metric"><div class="num counter" data-target="2600">0</div><small>Suppliers</small></div><div class="metric"><div class="num counter" data-target="18">0</div><small>Risk Models</small></div><div class="metric"><div class="num counter" data-target="67">0</div><small>Escalations / Month</small></div></div></div><div class="case-box"><h4>Pipeline Health</h4><div class="bar-grid"><div class="bar-row"><span>Signal Recall</span><div class="bar"><span data-width="88%"></span></div><strong>88%</strong></div><div class="bar-row"><span>Incident Precision</span><div class="bar"><span data-width="90%"></span></div><strong>90%</strong></div><div class="bar-row"><span>Model Drift Guard</span><div class="bar"><span data-width="85%"></span></div><strong>85%</strong></div><div class="bar-row"><span>Ops Automation</span><div class="bar"><span data-width="93%"></span></div><strong>93%</strong></div></div></div></div></div>
+    </section>
+
+    <!-- Delivery workflow timeline -->
+    <section class="panel reveal" id="workflow">
+      <h2 class="section-title">Delivery Workflow</h2>
+      <p class="section-subtitle">A dense, multi-step section with repeated classes and supporting metadata-like labels.</p>
+      <div class="timeline"><article class="step" data-step="01"><h4>Discovery</h4><p>Map systems, compliance boundaries, and target outcomes with engineering + operations.</p></article><article class="step" data-step="02"><h4>Architecture</h4><p>Define data contracts, orchestration model, observability hooks, and failover controls.</p></article><article class="step" data-step="03"><h4>Implementation</h4><p>Build extraction agents, validation rules, and integration pipelines with robust QA.</p></article><article class="step" data-step="04"><h4>Scale + Governance</h4><p>Deploy with role-based controls, runbooks, and measurable SLA monitoring routines.</p></article></div>
+    </section>
+
+    <!-- Pricing plans and billing period switch -->
+    <section class="panel reveal" id="pricing">
+      <h2 class="section-title">Pricing Plans</h2>
+      <p class="section-subtitle">Toggle monthly/yearly pricing values and stress dynamic DOM mutations via jQuery.</p>
+      <div class="pricing-toggle"><span>Monthly</span><div class="switch" id="billingSwitch" aria-label="Switch billing cycle"></div><span>Yearly <small>(save 18%)</small></span></div>
+      <div class="price-grid">
+        <article class="price-card"><h3>Starter Ops</h3><div class="price"><span class="price-value" data-monthly="1800" data-yearly="1480">$1,800</span><small>/month</small></div><ul class="feature-list"><li>Up to 8 active automations</li><li>Email and webhook alerts</li><li>Weekly performance report</li><li>Business-hours support</li></ul><button class="btn btn-secondary">Choose Starter</button></article>
+        <article class="price-card featured"><h3>Enterprise Core</h3><div class="price"><span class="price-value" data-monthly="6400" data-yearly="5248">$6,400</span><small>/month</small></div><ul class="feature-list"><li>Unlimited automation workflows</li><li>Dedicated orchestration cluster</li><li>Compliance & audit templates</li><li>24/7 response coverage</li></ul><button class="btn btn-primary">Choose Enterprise</button></article>
+        <article class="price-card"><h3>Global Scale+</h3><div class="price"><span class="price-value" data-monthly="12400" data-yearly="10168">$12,400</span><small>/month</small></div><ul class="feature-list"><li>Multi-region deployment</li><li>AI-assisted exception routing</li><li>Premium advisory board</li><li>Custom legal connectors</li></ul><button class="btn btn-secondary">Choose Scale+</button></article>
+      </div>
+    </section>
+
+    <!-- Control center preview with KPIs, chart, console, and table -->
+    <section class="panel reveal" id="control-center">
+      <h2 class="section-title">Control Center Preview</h2>
+      <p class="section-subtitle">Large table + dense KPI cards + inline chart canvases to test compression and parsing behavior.</p>
+      <div class="kpi-ribbon"><div class="kpi"><strong class="counter" data-target="584">0</strong>Active Jobs</div><div class="kpi"><strong class="counter" data-target="12">0</strong>Critical Alerts</div><div class="kpi"><strong class="counter" data-target="97">0</strong>SLA Health %</div><div class="kpi"><strong class="counter" data-target="142">0</strong>Data Feeds</div><div class="kpi"><strong class="counter" data-target="34">0</strong>Regions</div><div class="kpi"><strong class="counter" data-target="6600000">0</strong>Rows Processed</div></div>
+      <div class="dashboard" style="margin-top:12px;"><div class="chart-card"><h4>Pipeline Throughput (synthetic)</h4><canvas id="throughputChart" width="560" height="220"></canvas></div><div class="chart-card"><h4>Ops Console</h4><div class="console" id="opsConsole"></div></div></div>
+      <div class="data-table-wrap" style="margin-top:12px;"><table id="opsTable"><thead><tr><th>Job ID</th><th>Pipeline</th><th>Region</th><th>Owner</th><th>Runtime</th><th>Rows</th><th>Status</th><th>Updated</th><th>Node</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- FAQ accordion -->
+    <section class="panel reveal" id="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Accordion-heavy structure with repetitive, content-rich answers for robust extraction tests.</p>
+      <div class="accordion">
+        <div class="faq-item"><button class="faq-q">How do you handle anti-bot defenses during enterprise scraping?</button><div class="faq-a">We use legal-first collection methods, fingerprint-aware session control, dynamic throttling, and robust retry orchestration with observability at each stage.</div></div>
+        <div class="faq-item"><button class="faq-q">Can workflows integrate with SAP, Salesforce, and internal APIs?</button><div class="faq-a">Yes. We support prebuilt connectors and custom adapters. Most enterprise projects include an integration blueprint, staging validation, and controlled rollout.</div></div>
+        <div class="faq-item"><button class="faq-q">Do you provide auditability for regulated industries?</button><div class="faq-a">Every run can emit signed event logs, raw source references, and policy-based retention. This supports both internal governance and external audit requests.</div></div>
+        <div class="faq-item"><button class="faq-q">How quickly can we launch a pilot?</button><div class="faq-a">A scoped pilot is typically launched in 2-4 weeks depending on integration complexity, data quality, and internal security review timelines.</div></div>
+        <div class="faq-item"><button class="faq-q">What support model is included in enterprise plans?</button><div class="faq-a">Enterprise plans include a dedicated technical success manager, incident response escalation path, and optional weekly optimization sessions.</div></div>
+      </div>
+    </section>
+
+    <!-- Contact and demo request section -->
+    <section class="panel reveal" id="contact">
+      <h2 class="section-title">Request a Technical Demo</h2>
+      <p class="section-subtitle">The form intentionally contains varied field types, attributes, and validation hooks for stress testing.</p>
+      <!-- Contact form -->
+      <form id="demoForm" novalidate>
+        <div class="contact-grid">
+          <div class="field"><label for="company">Company</label><input id="company" name="company" required placeholder="Example Corp"></div>
+          <div class="field"><label for="email">Work Email</label><input id="email" name="email" type="email" required placeholder="ops@example.com"></div>
+          <div class="field"><label for="fullName">Full Name</label><input id="fullName" name="fullName" required placeholder="Jane Doe"></div>
+          <div class="field"><label for="employees">Company Size</label><select id="employees" name="employees"><option value="">Choose...</option><option>1-50</option><option>51-250</option><option>251-1000</option><option>1000+</option></select></div>
+          <div class="field"><label for="serviceNeed">Primary Need</label><select id="serviceNeed" name="serviceNeed"><option value="">Choose...</option><option>Automation</option><option>Web Scraping</option><option>Compliance</option><option>Analytics</option></select></div>
+          <div class="field"><label for="timeline">Desired Timeline</label><select id="timeline" name="timeline"><option value="">Choose...</option><option>Immediately</option><option>Within 30 days</option><option>Next quarter</option><option>Exploring</option></select></div>
+          <div class="field full"><label for="message">Scope Summary</label><textarea id="message" name="message" placeholder="Describe systems, target outcomes, and constraints."></textarea></div>
+          <div class="field full"><label><input type="checkbox" id="agree" required> I confirm I can share project requirements for a technical consultation.</label></div>
+          <div class="field full"><button class="btn btn-primary" type="submit">Submit Demo Request</button></div>
+        </div>
+      </form>
+      <p id="formResult" style="margin-top:10px;font-size:13px;color:#35597f;"></p>
+    </section>
+
+    <!-- Footer with company links and social profiles -->
+    <footer class="footer reveal">
+      <div class="footer-grid">
+        <div><h4>Acme Automation</h4><p>Enterprise automation systems, web intelligence infrastructure, and production-grade data operations.</p></div>
+        <div><h4>Solutions</h4><ul><li>Automation Engineering</li><li>Web Intelligence</li><li>Compliance Monitoring</li><li>Ops Dashboards</li></ul></div>
+        <div><h4>Industries</h4><ul><li>Financial Services</li><li>Retail & Ecommerce</li><li>Manufacturing</li><li>Logistics</li></ul></div>
+        <div><h4>Resources</h4><ul><li>Security Overview</li><li>Implementation Guide</li><li>Governance Template</li><li>API Handbook</li></ul></div>
+      </div>
+      <div class="social-bar">
+        <a class="social-link" href="https://www.linkedin.com/in/acme-enterprise-ops-labs" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.8-2.1 3.8-2.1 4 0 4.8 2.6 4.8 6V21h-4v-5.3c0-1.3 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9Z"/></svg>
+        </a>
+        <a class="social-link" href="https://x.com/acme_automation_io" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.4 22H3.3l7.3-8.3L2 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L7.4 4H5.6l12.2 16Z"/></svg>
+        </a>
+        <a class="social-link" href="https://www.facebook.com/acme.automation.global" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.2c0-.9.3-1.5 1.6-1.5h1.7V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.4v8h3.1Z"/></svg>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/acme.automation.systems" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM18.4 6.8a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0ZM22 12c0-2.2 0-2.5-.1-3.4a6.4 6.4 0 0 0-.7-2.3 4.7 4.7 0 0 0-2.7-2.7 6.4 6.4 0 0 0-2.3-.7C15.3 3 15 3 12.8 3h-1.6C9 3 8.7 3 7.8 3.1a6.4 6.4 0 0 0-2.3.7 4.7 4.7 0 0 0-2.7 2.7 6.4 6.4 0 0 0-.7 2.3C2 9.7 2 10 2 12.2v1.6c0 2.2 0 2.5.1 3.4a6.4 6.4 0 0 0 .7 2.3 4.7 4.7 0 0 0 2.7 2.7 6.4 6.4 0 0 0 2.3.7c.9.1 1.2.1 3.4.1h1.6c2.2 0 2.5 0 3.4-.1a6.4 6.4 0 0 0 2.3-.7 4.7 4.7 0 0 0 2.7-2.7 6.4 6.4 0 0 0 .7-2.3c.1-.9.1-1.2.1-3.4v-1.6Zm-1.8 1.6c0 2.1 0 2.3-.1 3.1a4.5 4.5 0 0 1-.5 1.6c-.3.6-.7 1-1.3 1.3-.5.3-1 .5-1.6.5-.8.1-1 .1-3.1.1h-1.2c-2.1 0-2.3 0-3.1-.1a4.5 4.5 0 0 1-1.6-.5c-.6-.3-1-.7-1.3-1.3a4.5 4.5 0 0 1-.5-1.6c-.1-.8-.1-1-.1-3.1v-1.2c0-2.1 0-2.3.1-3.1.1-.6.2-1.1.5-1.6.3-.6.7-1 1.3-1.3.5-.3 1-.5 1.6-.5.8-.1 1-.1 3.1-.1h1.2c2.1 0 2.3 0 3.1.1.6.1 1.1.2 1.6.5.6.3 1 .7 1.3 1.3.3.5.5 1 .5 1.6.1.8.1 1 .1 3.1v1.2Z"/></svg>
+        </a>
+        <a class="social-link" href="https://www.youtube.com/@AcmeAutomationLabs" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.3-.4-4.8c-.2-.8-.9-1.5-1.7-1.7C19.3 5 12 5 12 5s-7.3 0-8.9.5c-.8.2-1.5.9-1.7 1.7C1 8.7 1 12 1 12s0 3.3.4 4.8c.2.8.9 1.5 1.7 1.7C4.7 19 12 19 12 19s7.3 0 8.9-.5c.8-.2 1.5-.9 1.7-1.7.4-1.5.4-4.8.4-4.8ZM9.6 15.5v-7L16 12l-6.4 3.5Z"/></svg>
+        </a>
+      </div>
+      <div class="office-widget">
+        <h4>Global Offices</h4>
+        <ul class="office-grid">
+          <li><strong>New York</strong> 180 Hudson Point Ave, Suite 940<br>New York, NY 10013</li>
+          <li><strong>London</strong> 22 Meridian Court, Floor 7<br>London EC2A 4QY</li>
+          <li><strong>Singapore</strong> 91 Raffles Quay, Unit 18-06<br>Singapore 048583</li>
+          <li><strong>Tokyo</strong> 3-12-8 Aobadai Tower, Level 11<br>Meguro-ku, Tokyo 153-0042</li>
+          <li><strong>Dubai</strong> 55 Marina Crescent, Office 2403<br>Dubai Marina, Dubai</li>
+          <li><strong>Sydney</strong> 140 Harbour Exchange, Suite 19<br>Sydney NSW 2000</li>
+          <li><strong>Berlin</strong> 77 Lindenwerk Passage, 4. OG<br>Berlin 10117</li>
+        </ul>
+      </div>
+      <p style="margin-top:12px;font-size:12px;color:#9fc0e7;">© 2026 Acme Automation. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- Back-to-top button -->
+  <button id="toTop" class="to-top" aria-label="Back to top">?</button>
+  <!-- Demo modal -->
+  <div id="demoModal" style="position:fixed;inset:0;background:rgba(4,17,40,0.72);display:none;align-items:center;justify-content:center;z-index:60;"><div style="width:min(760px,92vw);background:#fff;border-radius:16px;border:1px solid #cdddf4;padding:18px;position:relative;"><button id="closeModal" style="position:absolute;top:10px;right:10px;border:0;background:#ecf3ff;border-radius:8px;padding:6px 10px;cursor:pointer;">Close</button><h3>Automation Walkthrough</h3><p style="color:#375979;margin:8px 0 12px;">This modal is static and intentionally content-heavy for test cases.</p><ul style="display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;"><li style="border:1px solid #dce8fb;border-radius:10px;padding:10px;">Signal ingestion from 100+ source types</li><li style="border:1px solid #dce8fb;border-radius:10px;padding:10px;">Adaptive scheduling and queue orchestration</li><li style="border:1px solid #dce8fb;border-radius:10px;padding:10px;">Schema validation and quality scoring</li><li style="border:1px solid #dce8fb;border-radius:10px;padding:10px;">Incident response playbooks and retries</li><li style="border:1px solid #dce8fb;border-radius:10px;padding:10px;">Compliance-friendly traceability artifacts</li><li style="border:1px solid #dce8fb;border-radius:10px;padding:10px;">Cross-team dashboards and SLO reporting</li></ul></div></div>
+  <script src="./jquery-3.7.1.min.js"></script>
+  <script>
+    (function () {
+      if (!window.jQuery) {
+        document.body.innerHTML = "<div style='font-family:Arial,sans-serif;padding:20px;color:#8a123b;background:#fff3f7;border:1px solid #ffc5d8;margin:20px;border-radius:10px;'>jQuery not found. Add <code>jquery-3.7.1.min.js</code> next to this HTML file.</div>";
+        return;
+      }
+
+      $(function () {
+        var typedWords = ["global operations", "compliance-heavy sectors", "data-driven procurement", "multi-region automation", "risk-sensitive workflows"];
+        var typedIdx = 0, typedChar = 0, deleting = false;
+        var $typedTarget = $("#typedTarget");
+        var $heroHeadline = $typedTarget.closest("h1");
+
+        function reserveHeroHeadlineHeight() {
+          var originalText = $typedTarget.text();
+          var maxHeight = 0;
+          for (var w = 0; w < typedWords.length; w += 1) {
+            $typedTarget.text(typedWords[w]);
+            maxHeight = Math.max(maxHeight, $heroHeadline.outerHeight());
+          }
+          $typedTarget.text(originalText);
+          if (maxHeight > 0) {
+            $heroHeadline.css("min-height", maxHeight + "px");
+          }
+        }
+        reserveHeroHeadlineHeight();
+        function tickType() {
+          var word = typedWords[typedIdx];
+          if (!deleting) {
+            typedChar += 1;
+            if (typedChar >= word.length) {
+              deleting = true;
+              setTimeout(tickType, 1100);
+              $typedTarget.text(word);
+              return;
+            }
+          } else {
+            typedChar -= 1;
+            if (typedChar <= 1) { deleting = false; typedIdx = (typedIdx + 1) % typedWords.length; }
+          }
+          $typedTarget.text(word.slice(0, typedChar));
+          setTimeout(tickType, deleting ? 34 : 56);
+        }
+        tickType();
+
+        function animateCounters() {
+          $(".counter").each(function () {
+            var $el = $(this);
+            if ($el.data("done")) return;
+            var top = $el.offset().top;
+            if ($(window).scrollTop() + $(window).height() > top - 50) {
+              $el.data("done", true);
+              var target = parseInt($el.attr("data-target"), 10);
+              var start = 0;
+              var step = Math.max(1, Math.floor(target / 70));
+              var timer = setInterval(function () {
+                start += step;
+                if (start >= target) { start = target; clearInterval(timer); }
+                $el.text(start.toLocaleString());
+              }, 16);
+            }
+          });
+        }
+
+        function revealSections() {
+          $(".reveal").each(function () {
+            var top = $(this).offset().top;
+            if ($(window).scrollTop() + $(window).height() > top + 40) $(this).addClass("visible");
+          });
+        }
+
+        function fillBars() {
+          $(".bar span[data-width]").each(function () {
+            var $el = $(this);
+            if ($el.data("filled")) return;
+            var top = $el.offset().top;
+            if ($(window).scrollTop() + $(window).height() > top) {
+              $el.data("filled", true);
+              $el.animate({ width: $el.attr("data-width") }, 900);
+            }
+          });
+        }
+
+        $(".filter-btn").on("click", function () {
+          $(".filter-btn").removeClass("active");
+          $(this).addClass("active");
+          var f = $(this).attr("data-filter");
+          $("#serviceGrid .service-card").each(function () {
+            var match = f === "all" || $(this).attr("data-category").indexOf(f) >= 0;
+            $(this).stop(true, true)[match ? "fadeIn" : "fadeOut"](180);
+          });
+        });
+
+        $(".tab-btn").on("click", function () {
+          var target = $(this).attr("data-tab");
+          $(".tab-btn").removeClass("active");
+          $(this).addClass("active");
+          $(".tab-panel").removeClass("active");
+          $("#" + target).addClass("active");
+        });
+
+        $(".faq-q").on("click", function () {
+          var $a = $(this).next(".faq-a");
+          $(".faq-a").not($a).slideUp(160);
+          $a.slideToggle(160);
+        });
+
+        $("#billingSwitch").on("click", function () {
+          $(this).toggleClass("yearly");
+          var yearly = $(this).hasClass("yearly");
+          $(".price-value").each(function () {
+            var value = yearly ? $(this).data("yearly") : $(this).data("monthly");
+            $(this).text("$" + Number(value).toLocaleString());
+          });
+          $(".price small").text(yearly ? "/month billed yearly" : "/month");
+        });
+
+        $("#watchDemo").on("click", function () { $("#demoModal").fadeIn(160).css("display", "flex"); });
+        $("#closeModal, #demoModal").on("click", function (e) {
+          if (e.target.id === "demoModal" || e.target.id === "closeModal") $("#demoModal").fadeOut(150);
+        });
+
+        $("#themeToggle").on("click", function () {
+          var root = document.documentElement;
+          var current = getComputedStyle(root).getPropertyValue("--accent").trim();
+          if (current === "#00c7a6") {
+            root.style.setProperty("--accent", "#ff7f4a");
+            root.style.setProperty("--accent-2", "#ffc861");
+            root.style.setProperty("--ok", "#32d07d");
+          } else {
+            root.style.setProperty("--accent", "#00c7a6");
+            root.style.setProperty("--accent-2", "#3dd6ff");
+            root.style.setProperty("--ok", "#23d18b");
+          }
+        });
+
+        var pipelines = ["supplier_sync", "price_watch", "reg_delta", "kyc_graph", "catalog_clean", "risk_scan"];
+        var owners = ["Ops East", "Ops West", "Legal Data", "Finance AI", "Supply Chain", "Field Ops"];
+        var regions = ["us-east-1", "eu-west-1", "ap-south-1", "ca-central-1", "us-west-2", "sa-east-1"];
+        var nodes = ["node-a12", "node-b44", "node-c03", "node-d88", "node-f19", "node-k56"];
+        var statuses = ["ok", "warn", "err"];
+        function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function randomTime() { return (Math.random() * 160 + 12).toFixed(1) + "s"; }
+        function randomRows() { return Math.floor(Math.random() * 220000 + 1400).toLocaleString(); }
+
+        var $tb = $("#opsTable tbody");
+        for (var i = 1; i <= 240; i += 1) {
+          var st = rand(statuses);
+          var row = "<tr>" +
+            "<td>JOB-" + String(10000 + i) + "</td>" +
+            "<td>" + rand(pipelines) + "</td>" +
+            "<td>" + rand(regions) + "</td>" +
+            "<td>" + rand(owners) + "</td>" +
+            "<td>" + randomTime() + "</td>" +
+            "<td>" + randomRows() + "</td>" +
+            "<td><span class='badge " + st + "'>" + st.toUpperCase() + "</span></td>" +
+            "<td>2026-02-22 08:" + String(i % 60).padStart(2, "0") + ":" + String((i * 7) % 60).padStart(2, "0") + "</td>" +
+            "<td>" + rand(nodes) + "</td>" +
+          "</tr>";
+          $tb.append(row);
+        }
+
+        function pushLog() {
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0"), ss = String(now.getSeconds()).padStart(2, "0");
+          var type = rand(statuses);
+          var txt = "[" + hh + ":" + mm + ":" + ss + "] " + rand(pipelines) + " => " + (type === "ok" ? "completed chunk " + Math.floor(Math.random() * 28 + 1) : type === "warn" ? "degraded latency on " + rand(regions) : "retry queue enabled on " + rand(nodes));
+          var $new = $("<div>").addClass("log-item " + type).text(txt);
+          $("#liveFeed").prepend($new);
+          $("#liveFeed .log-item").slice(18).remove();
+        }
+        setInterval(pushLog, 1800);
+
+        var consoleLines = ["init: loading execution profile enterprise-us", "scheduler: 24 workers online, 0 cold starts", "collector: primary feeds healthy", "transform: schema checks loaded", "router: SLA policy bundle active", "audit: signature mode strict"];
+        function writeConsole() {
+          var c = $("#opsConsole");
+          var stamp = new Date().toISOString().slice(11, 19);
+          var line = stamp + " | " + rand(consoleLines) + "\n";
+          c.append(document.createTextNode(line));
+          c.scrollTop(c[0].scrollHeight);
+          var txt = c.text();
+          if (txt.length > 4200) c.text(txt.slice(-3200));
+        }
+        for (var cIdx = 0; cIdx < 22; cIdx += 1) writeConsole();
+        setInterval(writeConsole, 950);
+
+        var formKey = "vg_demo_form_v1";
+        function saveDraft() {
+          var data = {
+            company: $("#company").val(), email: $("#email").val(), fullName: $("#fullName").val(),
+            employees: $("#employees").val(), serviceNeed: $("#serviceNeed").val(), timeline: $("#timeline").val(), message: $("#message").val()
+          };
+          localStorage.setItem(formKey, JSON.stringify(data));
+        }
+        function loadDraft() {
+          try {
+            var raw = localStorage.getItem(formKey); if (!raw) return;
+            var d = JSON.parse(raw);
+            $("#company").val(d.company || ""); $("#email").val(d.email || ""); $("#fullName").val(d.fullName || "");
+            $("#employees").val(d.employees || ""); $("#serviceNeed").val(d.serviceNeed || ""); $("#timeline").val(d.timeline || ""); $("#message").val(d.message || "");
+          } catch (err) {}
+        }
+        loadDraft();
+        $("#demoForm input, #demoForm select, #demoForm textarea").on("input change", saveDraft);
+
+        $("#demoForm").on("submit", function (e) {
+          e.preventDefault();
+          var valid = true;
+          var email = $("#email").val().trim();
+          var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+          $("#demoForm [required]").each(function () {
+            if (!$(this).val() || (this.type === "checkbox" && !this.checked)) { valid = false; $(this).css("border-color", "#ff4f73"); }
+            else { $(this).css("border-color", "#cdddf4"); }
+          });
+          if (!emailOk) { valid = false; $("#email").css("border-color", "#ff4f73"); }
+          if (!valid) {
+            $("#formResult").text("Please complete all required fields with a valid email.").css("color", "#9d1744");
+            return;
+          }
+          $("#formResult").text("Demo request accepted. Our solution architect will contact you within one business day.").css("color", "#0d6b46");
+        });
+
+        function drawThroughputChart() {
+          var canvas = document.getElementById("throughputChart");
+          if (!canvas) return;
+          var ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+          var grad = ctx.createLinearGradient(0, 0, 0, h);
+          grad.addColorStop(0, "rgba(0,199,166,0.38)"); grad.addColorStop(1, "rgba(0,199,166,0.02)");
+          var points = [], max = 100;
+          for (var i = 0; i < 36; i += 1) {
+            var base = 48 + Math.sin(i / 2.4) * 20 + Math.cos(i / 1.2) * 8 + Math.random() * 6;
+            points.push(Math.max(12, Math.min(max, base)));
+          }
+          var stepX = w / (points.length - 1);
+          ctx.beginPath();
+          ctx.moveTo(0, h - (points[0] / max) * (h - 24) - 8);
+          for (var p = 1; p < points.length; p += 1) {
+            var x = p * stepX, y = h - (points[p] / max) * (h - 24) - 8;
+            ctx.lineTo(x, y);
+          }
+          ctx.lineWidth = 2.2; ctx.strokeStyle = "#0d5a93"; ctx.stroke();
+          ctx.lineTo(w, h - 4); ctx.lineTo(0, h - 4); ctx.closePath();
+          ctx.fillStyle = grad; ctx.fill();
+          ctx.fillStyle = "#48688f"; ctx.font = "12px sans-serif"; ctx.fillText("Throughput trend (synthetic)", 8, 16);
+        }
+        drawThroughputChart();
+        setInterval(drawThroughputChart, 2600);
+
+        var particles = [];
+        var pCanvas = document.getElementById("particleCanvas");
+        var pCtx = pCanvas.getContext("2d");
+        function resizeParticleCanvas() { pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight; }
+        resizeParticleCanvas();
+        for (var pIdx = 0; pIdx < 60; pIdx += 1) {
+          particles.push({ x: Math.random() * pCanvas.width, y: Math.random() * pCanvas.height, vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45, r: Math.random() * 2.4 + 0.6 });
+        }
+        function drawParticles() {
+          pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+          for (var iP = 0; iP < particles.length; iP += 1) {
+            var pObj = particles[iP];
+            pObj.x += pObj.vx; pObj.y += pObj.vy;
+            if (pObj.x < -20) pObj.x = pCanvas.width + 20; if (pObj.x > pCanvas.width + 20) pObj.x = -20;
+            if (pObj.y < -20) pObj.y = pCanvas.height + 20; if (pObj.y > pCanvas.height + 20) pObj.y = -20;
+            pCtx.beginPath(); pCtx.arc(pObj.x, pObj.y, pObj.r, 0, Math.PI * 2);
+            pCtx.fillStyle = "rgba(13,90,147,0.16)"; pCtx.fill();
+          }
+          requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+
+        function onScroll() {
+          if ($(window).scrollTop() > 18) $("#topbar").addClass("scrolled"); else $("#topbar").removeClass("scrolled");
+          if ($(window).scrollTop() > 280) $("#toTop").fadeIn(120); else $("#toTop").fadeOut(120);
+          revealSections(); animateCounters(); fillBars();
+        }
+
+        $("#toTop").on("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+        $(window).on("scroll", onScroll);
+        $(window).on("resize", function () {
+          resizeParticleCanvas();
+          $heroHeadline.css("min-height", "");
+          reserveHeroHeadlineHeight();
+        });
+        onScroll();
+      });
+    })();
+  </script>
+</body>
+</html>
+
